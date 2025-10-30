@@ -18,13 +18,13 @@ public class miniJUnit {
                     if (before != null) before.invoke(obj);
                     m.invoke(obj);
 
-                    System.out.println(m.getName() + "(): PASSED");
+                    System.out.println(m.getName() + "(): PASS");
                     passed++;
 
 //                    if (after != null) after.invoke(obj);
                 }
                 catch (InvocationTargetException e) {
-                    System.out.println(m.getName() + "(): FAILED - " + e.getCause().getMessage());
+                    System.out.println(m.getName() + "(): FAIL - " + e.getCause().getMessage());
                     failed++;
                 }
                 finally {
@@ -32,6 +32,6 @@ public class miniJUnit {
                 }
             }
         }
-        System.out.printf("KET QUA: %d PASSED, %d FAILED\n", passed, failed);
+        System.out.printf("KET QUA: %d PASS, %d FAIL\n", passed, failed);
     }
 }
